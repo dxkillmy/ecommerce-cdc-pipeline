@@ -73,6 +73,8 @@ def commit_with_retry(consumer, attempts=5):
             return
         except KafkaException as e:
             err = e.args[0]
+            if err.code() == KafkaError._NO_OFFSET:
+                return
             if err.code() == KafkaError._ASSIGNMENT_LOST:
                 print("assignment lost; batch will be re-consumed after rejoin")
                 return

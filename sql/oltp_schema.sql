@@ -30,9 +30,3 @@ CREATE TABLE order_items (
 );
 
 ALTER TABLE orders REPLICA IDENTITY FULL;
-
-UPDATE orders SET status = 'cancelled', updated_at= now()
-WHERE order_id = (SELECT order_id FROM orders LIMIT 1);
-
-DELETE FROM order_items WHERE order_id = (SELECT max(order_id) FROM orders);
-DELETE FROM orders      WHERE order_id = (SELECT max(order_id) FROM orders);

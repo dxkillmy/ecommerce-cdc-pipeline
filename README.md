@@ -84,7 +84,7 @@ http://localhost:8081.
 - **Full dataset:** I replayed all 36,969 orders (779,425 order lines) in about
   7 minutes. Across the four Kafka topics that was about 910K change events
   (product price updates are counted too). Reconcile matched every order.
-- **Latency:** p50 about 1 s, p95 about 1.7 s from the shop DB commit to the warehouse (500 orders, 5 orders per second).
+- **Latency:** p50 about 1 s, p95 about 1.7 s from shop DB commit to warehouse, at 5 orders per second. Query: `sql/latency.sql`.
 - **Throughput:** about 1,200 events/s with batch size 1, about 5,000 with batch size 500 (replaying ~179k events).
 - **Data checks:** 11 dbt tests, source freshness, and an order-by-order reconciliation against the shop DB. I also compared it with my batch warehouse from the previous project: 2,050 orders matched to the cent.
 - **Failure tests:** I killed the consumer, restarted Kafka, the warehouse DB and Debezium while orders were coming in. Nothing was lost or duplicated.
